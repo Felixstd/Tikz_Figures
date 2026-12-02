@@ -1,0 +1,39 @@
+\documentclass[crop,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{decorations.pathreplacing,angles,quotes}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{tikzpicture}[scale = 4]
+
+% \node at (0.8, 1.5) {(a)};
+\draw (1,1) rectangle(2,2);
+\draw[pattern=north west lines, pattern color=blue] (1.25,1) rectangle(1.75,1.75);
+
+\draw[fill=black] (1,1) circle (0.02); 
+\draw[fill=black] (1,2) circle (0.02); 
+\draw[fill=black] (2,2) circle (0.02); 
+\draw[fill=black] (2,1) circle (0.02); 
+\draw[fill=black] (1.25,1) circle (0.02); 
+\draw[fill=black] (1.75,1) circle (0.02); 
+\draw[fill=black] (1.25,1.75) circle (0.02); 
+\draw[fill=black] (1.75,1.75) circle (0.02); 
+
+\node at (0.9, 1.5) {(1)};
+\node at (2.1, 1.5) {(2)};
+\node at (1.15, 1.6) {(3)};
+\node at (1.83, 1.6) {(4)};
+\node at (1.5, 1.81) {(5)};
+\node at (1.5, 2.1) {(6)};
+\node at (1.125, 0.9) {(7)};
+\node at (1.875, 0.9) {(8)};
+
+\draw[decoration={brace,mirror,raise=5pt},decorate, blue]
+  (1.25,1) -- node[below=6pt] {$b$} (1.75, 1);
+
+\draw[decoration={brace,raise=1pt},decorate, blue]
+(1.25,1) -- node[left=6pt] {$l$} (1.25, 1.75);
+\end{tikzpicture}
+
+\end{document}

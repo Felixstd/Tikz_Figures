@@ -1,0 +1,46 @@
+\documentclass[tikz]{standalone}% 'crop' is the default for v1.0, before it was 'preview'
+%\usetikzlibrary{...}% tikz package already loaded by 'tikz' option
+\begin{document}
+\begin{tikzpicture}[scale = 1.5]
+
+    \filldraw[cyan!20, draw = black] (0,0) rectangle (2,1) ; 
+    \node at (1,0.5) {\Large $h_1$};
+    
+    \node at (2.5,0.5) {\Large $+$};
+
+    
+    \filldraw[cyan!20, draw = black] (3,0) rectangle (3.5,1) ; 
+    \node at (3.25,0.5) {\Large $h_1$};
+
+    \node at (-.2,-0.5) {\Large $=$}; 
+
+
+    \filldraw[cyan!20, draw = black] (0,0) rectangle (2,1) ; 
+    \node at (1,0.5) {\Large $h_1$};
+    
+    \node at (2.5,0.5) {\Large $+$};
+
+    
+    \filldraw[cyan!20, draw = black] (0,-2) rectangle (3.5,-1) ; 
+    \node at (3.25,0.5) {\Large $h_1$};
+
+    \filldraw[cyan!20, draw = black] (2,-1) rectangle (2.5,-0.7) ; 
+
+    \filldraw[cyan!20, draw = black] (2.5,-1) rectangle (3,-0.5) ; 
+
+    \filldraw[cyan!20, draw = black] (3,-1) rectangle (3.5,-0.7) ; 
+
+    \draw[dashed] (2, -2) -- (2,-1);
+    \draw[dashed] (2.5, -2) -- (2.5,-1);
+    \draw[dashed] (3, -2) -- (3,-1);
+
+    \node at (1,-1.5) {\Large $h_1$};
+    \node at (2.25,-1.5) {\Large $h_2$};
+    \node at (2.75,-1.5) {\Large $h_3$};
+    \node at (3.25,-1.5) {\Large $h_2$};
+    
+
+    
+
+\end{tikzpicture}
+\end{document}

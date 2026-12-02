@@ -1,45 +1,36 @@
-
 \begin{tikzpicture}[scale = 1.5]
-    % \draw (-11.5,4) node {\textbf{A}};
-    % \draw (-1.5,4) node {\textbf{B}};
 
-    \def \b {4};
-    \def \c {-7};
-    \def \d {0.1};
-    \def \r {0.5};
-    \node at (1.15, 4)  {\LARGE Shear};
-    \node at (2, 3.5)  {\LARGE $t_\text{macro} = 1/\dot{\gamma}$};
+    \def \sx {6};   % horizontal shift of the right panel
+    \def \cl {3.75};  % horizontal center of the left schematic
+    \def \cr {4+\sx}; % horizontal center of the right schematic
 
-    % \node at (2, 3.5)  {\LARGE $v _\text{macro} = \overline{d} \dot{\gamma}$};
-    % Before dilatancy
+    % ---------- Left panel: Shear ----------
+    \node at (\cl, 4.4)  {\LARGE Shear};
+    \node at (\cl, 3.8)  {\LARGE $t_\text{macro} = 1/\dot{\gamma}$};
+
     \foreach \x in { 2, 3, 4, 5}
         \foreach \y in {1}
-            \draw [color=black, fill=red!55,very thick] (\x, \y) circle (0.5);
+            \draw [color=black, fill=DodgerBlue!20,very thick] (\x, \y) circle (0.5);
 
     \foreach \x in { 2.5, 3.5, 4.5, 5.5}
         \foreach \y in {1.9}
-            \draw [color=black, fill=red!55,very thick] (\x, \y) circle (0.5);
-            
+            \draw [color=black, fill=DodgerBlue!20,very thick] (\x, \y) circle (0.5);
+
     \draw[->, very thick] (5, 1) -- (6.1, 1) node[below] {\LARGE $u$};
     \draw[->, very thick] (5.5, 1.9) -- (6.6, 1.9) node[below] {\LARGE $u + \dot{\gamma} d$};
     \draw[->, very thick, black] (3.5, 2.4) to [bend left=60] (4.5,2.4);
 
-    \node at (1.9, 3.5-3.5)  {\LARGE Rearrangement};
-    % Before dilatancy
+    % ---------- Right panel: Rearrangement ----------
+    \node at (\cr, 4.4)  {\LARGE Rearrangement};
+    \node at (\cr, 3.8)  {\LARGE $t_\text{micro} = \overline{d}\sqrt{\frac{\rho_s h}{p}}$};
+
     \foreach \x in { 3, 4, 5}
-        \foreach \y in {1-\b}
-            \draw [color=black, fill=red!55,very thick] (\x, \y) circle (0.5);
+        \draw [color=black, fill=DodgerBlue!20,very thick] (\x+\sx, 1) circle (0.5);
 
-            \draw [color=black, fill=red!55,very thick] (4, 2-\b) circle (0.5);
-            
-    \draw [color=black,dashed,very thick] (4.5, 1.85-\b) circle (0.5);
-    \draw[->, very thick, black] (4, 2-\b) to [bend left=60] (4.5,1.5-\b);
-    \draw[->, very thick] (4, 3.5-\b) node[right] {\LARGE $p$}  -- (4, 2.5-\b) ;
+    \draw [color=black, fill=DodgerBlue!20,very thick] (4+\sx, 2) circle (0.5);
 
-    \node at (2.2, 2.75-3.5)  { \LARGE $t_\text{micro} = \overline{d}\sqrt{\frac{\rho_s h}{p}}$};
-    
-    
-    % \node at (2.2, 2.75-3.5)  {\LARGE $v_\text{micro} = \sqrt{\frac{p}{\rho_s h}}$};
-
+    \draw [color=black,dashed,very thick] (4.5+\sx, 1.85) circle (0.5);
+    \draw[->, very thick, black] (4+\sx, 2) to [bend left=60] (4.5+\sx, 1.5);
+    \draw[->, very thick] (4+\sx, 3.2) node[right] {\LARGE $p$}  -- (4+\sx, 2.5);
 
 \end{tikzpicture}

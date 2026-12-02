@@ -1,0 +1,21 @@
+\documentclass[crop,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{patterns}
+
+\begin{document}
+
+    \begin{tikzpicture}[scale = 4]
+        % Insert the image
+        \node[anchor=south west,inner sep=0] (image) at (0,0) {\includegraphics[width=0.8\textwidth]{Presentation/snapshot-2021-05-17T00_00_00Z.jpg}};
+
+        % Get image dimensions
+        \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Draw grid (adjust step size as needed)
+            \draw[step=.3, black, thick] (0,0) grid (1,1);
+        \end{scope}
+
+        \node[align = left] at (1.1, 0.8) {\large{Bulk} \\ \large{Properties ($P_i$)}};
+        \end{tikzpicture}
+
+\end{document}

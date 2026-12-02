@@ -1,0 +1,19 @@
+\documentclass[12pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes}
+
+\begin{document}
+    \begin{tikzpicture}[
+stop/.style = {regular polygon, regular polygon sides=8,
+      draw=black, double, double distance=1mm, thick,
+      fill=red, text=white,
+      inner sep=0mm, node contents={STOP}}
+                    ]
+    \node[stop];
+    \draw[fill] (-0.1, -4) rectangle (0.1, -0.88);
+
+    \draw[fill, gray!50] (-0.1, -4.5) rectangle (-4, -5);
+
+    
+    \end{tikzpicture}
+\end{document}

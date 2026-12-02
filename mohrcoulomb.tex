@@ -1,0 +1,63 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}
+
+% ---- Parameters (compression positive, stresses normalised by cohesion c) ----
+\pgfmathsetmacro{\phiang}{30}                         % internal friction angle [deg]
+\pgfmathsetmacro{\coh}{1.0}                           % cohesion c
+\pgfmathsetmacro{\st}{0.8}                            % tensile strength sigma_t
+\pgfmathsetmacro{\smax}{8}                            % compressive cap (plot only)
+\pgfmathsetmacro{\Nphi}{(1+sin(\phiang))/(1-sin(\phiang))}
+\pgfmathsetmacro{\sc}{2*\coh*cos(\phiang)/(1-sin(\phiang))}  % uniaxial compressive strength
+
+% ---- Vertices of the admissible region (sigma_1 on x, sigma_2 on y) ----
+\pgfmathsetmacro{\Ax}{-\st}                \pgfmathsetmacro{\Ay}{-\st}
+\pgfmathsetmacro{\Bx}{\sc-\Nphi*\st}       \pgfmathsetmacro{\By}{-\st}
+\pgfmathsetmacro{\Cx}{\smax}               \pgfmathsetmacro{\Cy}{(\smax-\sc)/\Nphi}
+\pgfmathsetmacro{\Dx}{\smax}               \pgfmathsetmacro{\Dy}{\smax}
+\pgfmathsetmacro{\Ex}{(\smax-\sc)/\Nphi}   \pgfmathsetmacro{\Ey}{\smax}
+\pgfmathsetmacro{\Fx}{-\st}                \pgfmathsetmacro{\Fy}{\sc-\Nphi*\st}
+
+\begin{axis}[
+    width=9cm, height=9cm,
+    axis equal image,
+    axis lines=middle,
+    xlabel={$\sigma_1$}, ylabel={$\sigma_2$},
+    xlabel style={at={(current axis.right of origin)}, anchor=west},
+    ylabel style={at={(current axis.above origin)}, anchor=south},
+    xmin=-2, xmax=8.5, ymin=-2, ymax=8.5,
+    xtick={0}, ytick={0},
+    clip=false,
+    every axis plot/.append style={thick},
+]
+
+% Admissible (elastic) region
+\addplot[draw=none, fill=blue!15] coordinates {
+    (\Ax,\Ay) (\Bx,\By) (\Cx,\Cy) (\Dx,\Dy) (\Ex,\Ey) (\Fx,\Fy) (\Ax,\Ay)
+};
+
+% Mohr-Coulomb shear failure lines
+\addplot[blue!70!black] coordinates {(\Bx,\By) (\Cx,\Cy)};
+\addplot[blue!70!black] coordinates {(\Fx,\Fy) (\Ex,\Ey)};
+
+% Tensile cut-off
+\addplot[red!70!black] coordinates {(\Ax,\Ay) (\Bx,\By)};
+\addplot[red!70!black] coordinates {(\Ax,\Ay) (\Fx,\Fy)};
+
+% Compressive cap (only drawn so the region is closed)
+\addplot[gray, dashed] coordinates {(\Cx,\Cy) (\Dx,\Dy) (\Ex,\Ey)};
+
+% Hydrostatic line sigma_1 = sigma_2
+\addplot[black!60, dotted] coordinates {(\Ax,\Ay) (\Dx,\Dy)};
+
+% Labels
+\node[blue!70!black, anchor=west, font=\small] at (axis cs:5.6,1.3) {$\sigma_1 = \sigma_c + N_\phi\,\sigma_2$};
+\node[red!70!black, font=\small, anchor=north] at (axis cs:0.9,-0.8) {tension cut-off};
+\node[font=\small] at (axis cs:3.2,3.2) {elastic};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

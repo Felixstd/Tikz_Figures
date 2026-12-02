@@ -1,0 +1,94 @@
+\documentclass[crop,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{tikzpicture}[scale = 4]
+
+\node at (0.8, 1.5) {\LARGE (a) Three Point Bending:};
+\draw[fill=cyan!20] (1,0.5) rectangle(3.5,1);
+\draw[fill=black] (2.25,1.05) circle (0.05); 
+
+\draw[fill=black] (3.25,0.45) circle (0.05); 
+\draw[fill=black] (1.25,0.45) circle (0.05); 
+
+\draw[->, very thick] (2.25, 1.5) node[left] {\LARGE $F$} -- (2.25, 1.1) ;
+
+\def\beamwidth{4.5}    % Length of the beam
+\def\beamheight{0.5} % Height of the beam
+\def\supportradius{0.14} % Radius of the supports
+\def\curveheight{0.5} % Maximum height of the parabolic curve
+\def\shift{0.26}
+\draw[thick, fill=blue!10, opacity = 0.5]
+      (1, 0.5+\shift) -- % Start at left support
+      plot [domain=1:3.5, samples=50, smooth] 
+      (\x, {\curveheight * ((\x - \beamwidth / 2)^2) / (\beamwidth / 2)^2 + \supportradius+\shift}) -- % Bottom parabola
+      % (\beamwidth, \supportradius + \beamheight) -- % Upper right corner
+      plot [domain=3.5:1, samples=50, smooth] 
+      (\x, {\curveheight * ((\x - \beamwidth / 2)^2) / (\beamwidth / 2)^2 + \supportradius + \beamheight+\shift}) -- % Top parabola
+      cycle; % Complete the rectangle
+
+\draw[<->, thick] (1.25,0.2) -- (3.25, 0.2);
+\node[below] at (2.25, 0.15) {\LARGE $L$};
+
+\draw[<->, thick] (0.9,0.5) -- (0.9, 1);
+\node[left] at (0.85, 0.75) {\LARGE $h_i$};
+
+\draw[<->, thick] (2.25, 1) -- (2.25, 0.9);
+\node[right] at (2.25, 0.95) {\LARGE $y$};
+
+\node at (0.52, -0.5) {\LARGE (b) Cantilever:} ;
+
+\def\shift{-1.75}
+
+\draw[fill=cyan!20] (1,0.5+\shift) rectangle(3.5,1+\shift);
+\fill[pattern=north west lines] (1,\shift+0.5) rectangle ++(-0.5,0.5); 
+\draw[thick, -] (1,\shift+0.5)  -- (1,1+\shift); 
+\draw[->, very thick] (3.5, 1.4+\shift) node[left] {\LARGE $F$} -- (3.5, 1+\shift) ;
+\def\beamlength{2.5} % Length of the plate
+\def\beamheight{0.5} % Height of the plate
+\def\curvefactor{0.4} % Factor controlling the curvature of the bent plate
+
+\draw[thick, fill=blue!10, opacity = 0.5] 
+      (1, \shift+0.5) -- % Start at clamped base (bottom-left)
+      plot[domain=0:\beamlength, samples=50, smooth] 
+      ({1 + \x}, {\shift + 0.25 + \curvefactor * (1 - (\x/\beamlength)^2)-0.146}) -- % Bottom curve
+      plot[domain=\beamlength:0, samples=50, smooth] 
+      ({1 + \x}, {\shift + 0.25 + \beamheight + \curvefactor * (1 - (\x/\beamlength)^2)-0.146}) -- % Top curve
+      cycle; % Close the shape
+
+\draw[->, very thick] (3.5, 1+\shift) -- (3.5, 0.59+\shift);
+\node[right] at (3.5, 0.78+\shift) {\LARGE $y$};
+\end{tikzpicture}
+
+\end{document}
+
+% Define the dimensions
+\def\beamwidth{6}    % Length of the beam
+\def\beamheight{0.4} % Height of the beam
+\def\supportradius{0.2} % Radius of the supports
+
+% Draw the supports as circles
+\draw[fill=gray] (0, 0) circle (\supportradius); % Left support
+\draw[fill=gray] (\beamwidth, 0) circle (\supportradius); % Right support
+
+% Draw the bent beam as a rectangle with a curve
+\draw[thick, fill=blue!20]
+      (0, \supportradius) -- % Start at left support
+      plot [smooth, tension=1.2] 
+      coordinates {(0, \supportradius) (\beamwidth/2, 0.6) (\beamwidth, \supportradius)} -- % Curve for bending
+      (\beamwidth, \supportradius + \beamheight) -- % Upper right corner
+      plot [smooth, tension=1.2] 
+      coordinates {(\beamwidth, \supportradius + \beamheight) (\beamwidth/2, 1.0) (0, \supportradius + \beamheight)} -- % Curve for bending
+      cycle; % Complete the rectangle
+
+% Optional: Add load arrow
+\draw[thick, ->] (\beamwidth/2, 1.2) -- (\beamwidth/2, 0.8)
+      node[above] {\(P\)};
+
+% Optional: Label supports
+\node[below] at (0, 0) {Support};
+\node[below] at (\beamwidth, 0) {Support};
+\end{tikzpicture}
+\end{document}

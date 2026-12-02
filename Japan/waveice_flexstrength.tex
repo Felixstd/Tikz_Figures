@@ -1,0 +1,42 @@
+\documentclass[crop,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{tikzpicture}[scale = 2]
+
+\def\shift{-1.75}
+
+\draw[thick, ->] (0,0) -- (3, 0)node[below] {Displacement};
+\draw[thick, ->] (0,0) -- (0, 2) node[left] {Force};
+\def\xzero{0.5}  % Transition at x = 3
+\def\m{1}      % Slope of the straight line
+\def\b{0}      % Intercept of the straight line
+\def\a{-0.2} 
+\draw[thick, red, domain=0:\xzero] plot (\x, {\m*\x+\b});
+% Cubic function: y = a(x - x0)^3 + m(x - x0) + c
+\draw[thick, red, domain=\xzero:2.5] plot (\x, {\a*(\x-\xzero)^3 + \m*(\x-\xzero) + (\m*\xzero+\b)});
+\draw[thick, dashed] (0,1.37) -- (2.5, 1.37);
+\node[right] at (-0.4, 1.37) {$\sigma_c$}
+    
+% \fill[pattern=north west lines] (1,\shift+0.5) rectangle ++(-0.5,0.5); 
+% \draw[thick, -] (1,\shift+0.5)  -- (1,1+\shift); 
+% \draw[->, very thick] (3.25, 1.4+\shift) node[left] {\LARGE $F$} -- (3.25, 1+\shift) ;
+% \def\beamlength{2.5} % Length of the plate
+% \def\beamheight{0.5} % Height of the plate
+% \def\curvefactor{0.4} % Factor controlling the curvature of the bent plate
+
+% \draw[thick, fill=blue!10, opacity = 0.5] 
+%       (1, \shift+0.5) -- % Start at clamped base (bottom-left)
+%       plot[domain=0:\beamlength, samples=50, smooth] 
+%       ({1 + \x}, {\shift + 0.25 + \curvefactor * (1 - (\x/\beamlength)^2)-0.146}) -- % Bottom curve
+%       plot[domain=\beamlength:0, samples=50, smooth] 
+%       ({1 + \x}, {\shift + 0.25 + \beamheight + \curvefactor * (1 - (\x/\beamlength)^2)-0.146}) -- % Top curve
+%       cycle; % Close the shape
+
+% \draw[->, very thick] (3.5, 1+\shift) -- (3.5, 0.59+\shift);
+% \node[right] at (3.5, 0.78+\shift) {$\delta$};
+\end{tikzpicture}
+
+\end{document}

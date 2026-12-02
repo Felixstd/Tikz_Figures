@@ -1,0 +1,35 @@
+\documentclass[tikz]{standalone}% 'crop' is the default for v1.0, before it was 'preview'
+%\usetikzlibrary{...}% tikz package already loaded by 'tikz' option
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale = 1.2]
+
+  \node[anchor=west] (n1) at (0,0) {Attention getter};
+  \node[anchor=west] (n2) at (0,-0.5) {Need};
+  \node[anchor=west] (n3) at (0,-1) {Task};
+  \node[anchor=west] (n3) at (0,-1.5) {Main message};
+  \node[anchor=west] (n3) at (0,-2) {\color{blue} Preview};
+
+  \draw[-] (0, -2.5)--(2, -2.5);
+
+  \node[anchor=west] (n1) at (0,-3) {Point 1};
+  \node[anchor=west] (n2) at (0,-3.5) {\color{blue} Transition};
+
+  \node[anchor=west] (n1) at (0,-4) {Point 2};
+  \node[anchor=west] (n2) at (0,-4.5) {\color{blue} Transition};
+{\color{blue} Preview};
+\foreach \y in {-5,-5.1,-5.2}
+    \node[circle, fill=blue, inner sep=1pt] at (0.8,\y) {};
+
+    \draw[-] (0, -5.5)--(2, -5.5);
+
+\node[anchor=west] (n1) at (0,-6) {\color{blue} Review};
+  \node[anchor=west] (n2) at (0,-6.5) { Conclusion};
+
+  \node[anchor=west] (n1) at (0,-7) {Close};
+
+  
+\end{tikzpicture}
+
+
+\end{document}

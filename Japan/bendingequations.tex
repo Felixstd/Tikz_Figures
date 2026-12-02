@@ -1,0 +1,48 @@
+\documentclass[crop,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{tikzpicture}[scale = 4]
+
+\node at (0.8, 1.5) { Three Point Bending:};
+\node at (0.7, 1.3) {\large $\sigma_c = \frac{3FL}{2bh_i^2}$} ;
+
+
+\node at (0.6, 1.1) { Cantilever:} ;
+
+\node at (0.7, 0.85) {\large $\sigma_c = \frac{6FL_b}{bh_i^2}$} ;
+
+\end{tikzpicture}
+
+\end{document}
+
+% Define the dimensions
+\def\beamwidth{6}    % Length of the beam
+\def\beamheight{0.4} % Height of the beam
+\def\supportradius{0.2} % Radius of the supports
+
+% Draw the supports as circles
+\draw[fill=gray] (0, 0) circle (\supportradius); % Left support
+\draw[fill=gray] (\beamwidth, 0) circle (\supportradius); % Right support
+
+% Draw the bent beam as a rectangle with a curve
+\draw[thick, fill=blue!20]
+      (0, \supportradius) -- % Start at left support
+      plot [smooth, tension=1.2] 
+      coordinates {(0, \supportradius) (\beamwidth/2, 0.6) (\beamwidth, \supportradius)} -- % Curve for bending
+      (\beamwidth, \supportradius + \beamheight) -- % Upper right corner
+      plot [smooth, tension=1.2] 
+      coordinates {(\beamwidth, \supportradius + \beamheight) (\beamwidth/2, 1.0) (0, \supportradius + \beamheight)} -- % Curve for bending
+      cycle; % Complete the rectangle
+
+% Optional: Add load arrow
+\draw[thick, ->] (\beamwidth/2, 1.2) -- (\beamwidth/2, 0.8)
+      node[above] {\(P\)};
+
+% Optional: Label supports
+\node[below] at (0, 0) {Support};
+\node[below] at (\beamwidth, 0) {Support};
+\end{tikzpicture}
+\end{document}

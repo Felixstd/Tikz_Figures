@@ -1,0 +1,25 @@
+\documentclass[12pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{matrix, positioning}
+\usetikzlibrary{shapes}
+
+\begin{document}
+\begin{tikzpicture}
+\matrix[matrix of nodes,
+        column sep=12pt, row sep=14pt,
+        column 1/.style={nodes={align=right, anchor=east}}, % left column right-aligned
+        column 2/.style={nodes={align=left,  anchor=west}}  % right column left-aligned
+        ] (m) {
+    \shortstack[r]{Verbal \\[-2pt] \footnotesize\color{gray}{Text-like}} 
+      & \shortstack[l]{Nonverbal \\[-2pt] \footnotesize\color{gray}{vocal, visual}} \\
+    \shortstack[r]{Rational \\[-2pt] \footnotesize\color{gray}{abstract, learned}} 
+      & \shortstack[l]{Intuitive \\[-2pt] \footnotesize\color{gray}{concrete, visual}} \\
+    \shortstack[r]{Sequential \\[-2pt] \footnotesize\color{gray}{slow, exclusive}} 
+      & \shortstack[l]{Global \\[-2pt] \footnotesize\color{gray}{fast, nonexclusive}} \\
+};
+
+\draw[blue] (-0.1, -2) -- (-0.1, 2);
+\end{tikzpicture}
+
+    % \end{tikzpicture}
+\end{document}

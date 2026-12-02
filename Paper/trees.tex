@@ -1,0 +1,125 @@
+\documentclass[tikz]{standalone}
+\begin{document}
+\begin{tikzpicture}[
+  level distance = 1.3cm,
+  level 1/.style={sibling distance=5cm},
+  level 2/.style={sibling distance=2cm},
+  level 3/.style={sibling distance=2cm},
+  level 4/.style={sibling distance=0.5cm},
+  every node/.style={draw=none},
+  dot/.style={circle, fill=blue!70!black, minimum size=5pt, inner sep=0pt},
+  edge/.style={draw, line width=0.6pt}
+]
+
+\node at (7, -1.2) {\Large Chapters};
+\node at (7, -2.5) {\Large Sections};
+\node at (7.3, -3.8) {\Large Subsections};
+\node at (7.6, -5.1) {\Large Subsubsections};
+% root at level 1
+\node[dot] {}
+  % level 2: 2 children
+  child { node[dot] {}
+    % level 3: 3 children
+    child { node[dot] {}
+      % level 4: 2 children
+      child { node[dot] {}
+        % level 5: 3 children
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        % child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      edge from parent[edge]
+    }
+    % child { node[dot] {}
+    %   child { node[dot] {}
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     edge from parent[edge]
+    %   }
+    %   child { node[dot] {}
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     edge from parent[edge]
+    %   }
+    %   edge from parent[edge]
+    % }
+    child { node[dot] {}
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        % child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      edge from parent[edge]
+    }
+    edge from parent[edge]
+  }
+  child { node[dot] {}
+    child { node[dot] {}
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        % child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      edge from parent[edge]
+    }
+    % child { node[dot] {}
+    %   child { node[dot] {}
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     edge from parent[edge]
+    %   }
+    %   child { node[dot] {}
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     child { node[dot] {} edge from parent[edge] }
+    %     edge from parent[edge]
+    %   }
+    %   edge from parent[edge]
+    % }
+    child { node[dot] {}
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      child { node[dot] {}
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        child { node[dot] {} edge from parent[edge] }
+        edge from parent[edge]
+      }
+      edge from parent[edge]
+    }
+    edge from parent[edge]
+  }
+;
+\end{tikzpicture}
+\end{document}
+
+
+

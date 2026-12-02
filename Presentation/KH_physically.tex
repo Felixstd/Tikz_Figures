@@ -1,0 +1,46 @@
+\documentclass[tikz]{standalone}% 'crop' is the default for v1.0, before it was 'preview'
+%\usetikzlibrary{...}% tikz package already loaded by 'tikz' option
+\begin{document}
+\begin{tikzpicture}[scale = 1.5]
+
+    \draw[ thick] (-2, 1) -- (2, 1);
+    \draw[ thick] (-2, -1) -- (2, -1);
+    \node at (-1.5, 0.25) {$\rho_1$} ;
+    \node at (-1.5, -0.25) {$\rho_2$} ;
+    % \draw[blue, thick] (-2, 0) -- (2, 0);
+    \begin{scope}[shift={(0,0)}]
+    % Draw x-axis just for reference
+    % \draw[->,gray!70] (-2,0) -- (2,0);
+    % Draw sine wave
+    \draw[blue,thick,smooth,samples=100,domain=-2:2]
+      plot(\x,{0.4*sin(2*\x r)});
+  \end{scope}
+
+  %   \node at (-1.5, 0.25) {$\rho_1$} ;
+  %   \node at (-1.5, -0.25) {$\rho_2$} ;
+
+    \draw[->, thick] (-0.75, 0.75) -- (0.75, 0.75) ;
+    \draw[->, thick] (0.75, -0.75) -- (-0.75, -0.75) ;
+
+    \draw[->, red, thick] (0.78, 0.15) -- (0.78, 0.65) ;
+    \draw[->, red, thick] (-0.78, -0.15) -- (-0.78, -0.65);
+    % \draw[->, thick] (0.75, -0.75) -- (-0.75, -0.75) ;
+
+    
+
+    
+    
+    % \draw (-2, 0) -- (2, 0) node[below] {$y=0$};
+    % \draw[thick] (-2, 0) -- (-2, -2) node[left] {$-U$};
+    % \draw[thick] (2, 0) -- (2, 2) node[left] {$U$};
+
+    % \draw[->, thick] (-0.25, -1.75) -- (-1.75, -1.75) ;
+    % \draw[->, thick] (-0.25, -1.) -- (-1.75, -1.) ;
+    % \draw[->, thick] (-0.25, -0.25) -- (-1.75, -0.25);
+
+    % \draw[->, thick] (0.25, 1.75) -- (1.75, 1.75) ;
+    % \draw[->, thick] (0.25, 1.) -- (1.75, 1.) ;
+    % \draw[->, thick] (0.25,0.25) -- (1.75, 0.25);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[crop,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{patterns}
+\usepackage{pgfplots}
+\begin{document}
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+\begin{tikzpicture}[scale = 4]
+
+\def\shift{-1.75}
+
+\draw[very thick, -] (0,0) -- (0, 1) ;
+
+\draw[very thick, -] (4,0) -- (4, 1) ;
+
+\draw[very thick, ->, red] (0.25,0.25) -- (0.4, 0.25) ;
+
+\node[scale = 2] at (-0.2, 0.5) {Wall};
+
+
+
+\end{tikzpicture}
+\end{document}

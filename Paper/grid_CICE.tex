@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}[scale=2]
+
+  \draw[thick] (0,0) rectangle (2,2);
+
+  \draw[fill, thick] (1,1) circle (0.03)  node[ above] {$T^{i, j}$} ;
+    \draw[fill, thick] (1,2) circle (0.03)  ;
+    \draw[->, thick] (1, 2) --  node[left] {$v^{i, j}_N$}  (1, 2.5); 
+
+        \draw[fill, thick] (2,1) circle (0.03)  ;
+    \draw[->, thick] (2, 1) --  node[below] {$u^{i, j}_E$}  (2.5, 1); 
+
+    \draw[fill] (2,2) circle (0.03) node[above] {$U^{i, j}$};
+
+\end{tikzpicture}
+
+\end{document}

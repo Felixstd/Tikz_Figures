@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[
+    line width=0.6pt, line join=round,
+    declare function={
+      wl = 2.6;                                  % wavelength
+      low(\x) = 0.20*sin(360*\x/wl);             % lower surface
+      up(\x)  = 0.23*sin(360*\x/wl - 18) + 0.085; % upper surface (nearly touching)
+    }]
+
+  % ---------- upper block ----------
+  \begin{scope}
+    \clip (0.4,2) -- (8,2) -- plot[domain=8:0.4,samples=120,smooth] (\x,{up(\x)}) -- cycle;
+    \foreach \i in {-3,-2.85,...,8.5}
+      \draw[line width=0.4pt] (\i,2.2) -- ++(2.6,-2.6);
+  \end{scope}
+  \draw (0.4,2) -- (8,2) -- plot[domain=8:0.4,samples=120,smooth] (\x,{up(\x)}) -- cycle;
+
+  % ---------- lower block ----------
+  \begin{scope}
+    \clip (0,-1.6) -- plot[domain=0:8,samples=120,smooth] (\x,{low(\x)}) -- (8,-1.6) -- cycle;
+    \foreach \i in {-3,-2.85,...,8.5}
+      \draw[line width=0.4pt] (\i,-1.8) -- ++(2.4,2.4);
+  \end{scope}
+  \draw (0,-1.6) -- plot[domain=0:8,samples=120,smooth] (\x,{low(\x)}) -- (8,-1.6) -- cycle;
+
+  % ---------- surface texture symbol ----------
+  \begin{scope}[shift={(3.6,2.6)}, line width=0.5pt]
+    \draw (-0.25,0.18) -- (0,0) -- (0.5,0.6) -- (1.2,0.6);
+    \draw (0.13,0.15) -- (0.13,0.42);
+    \draw (-0.02,0.15) -- (0.28,0.15);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

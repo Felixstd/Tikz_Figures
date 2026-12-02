@@ -1,0 +1,148 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[scale=4, >=Stealth]
+  % Parameters
+  \pgfmathsetmacro{\P}{1.0}          % compressive strength (ellipse reaches sigma_I = -P)
+  \pgfmathsetmacro{\T}{0.1}          % tensile strength (ellipse reaches sigma_I = +T)
+  \pgfmathsetmacro{\e}{2}            % aspect ratio a/b
+  \pgfmathsetmacro{\a}{(\P+\T)/2}    % semi-major axis
+  \pgfmathsetmacro{\b}{\a/\e}        % semi-minor axis
+  \pgfmathsetmacro{\cx}{(\T-\P)/2}   % center x (shifted toward tension)
+  \pgfmathsetmacro{\cy}{0}           % center y
+  \pgfmathsetmacro{\muf}{0.7}
+
+  % Axes
+  \draw[->] (-1.1,0) -- (0.5,0) node[below left] {$\sigma_\mathrm{I},\dot{\epsilon}_{\mathrm{I}}$};
+  \draw[->] (0,-0.35) -- (0,0.8) node[below left] {$\sigma_\mathrm{II},\dot{\epsilon}_{\mathrm{II}}$};
+
+  % \draw[->, red] (0.20,0.2) -- (0.35,0.2) node[below left] {$\dot{\epsilon}_{\mathrm{I}}$};
+  % \draw[->, red] (0.20,0.2) -- (0.20,0.35) node[below left] {$\dot{\epsilon}_{\mathrm{II}}$};
+
+  % Ticks
+  \draw (-\P,0.5pt) -- (-\P,-0.5pt) node[below left, font=\scriptsize] {$-P$};
+  \draw (\T,0.5pt) -- (\T,-0.5pt) node[below right, font=\scriptsize] {$T$};
+  \draw (\cx,0.5pt) -- (\cx,-0.5pt);
+
+%--------------------------------------------------------------------
+% ELLIPSE
+  % % Ellipse (now crossing the sigma_I axis at -P and +T)
+  % \draw[thick, blue] (\cx,\cy) ellipse [x radius=\a, y radius=\b];
+  
+  % % Outward normals on the top half of the ellipse (including the tensile side)
+  % \foreach \t in {46}{
+  %   \pgfmathsetmacro{\px}{\cx + \a*cos(\t)}   % point on ellipse
+  %   \pgfmathsetmacro{\py}{\cy + \b*sin(\t)}
+  %   \pgfmathsetmacro{\nx}{\b*cos(\t)}         % normal direction
+  %   \pgfmathsetmacro{\ny}{\a*sin(\t)}
+  %   \pgfmathsetmacro{\nn}{sqrt(\nx*\nx + \ny*\ny)}
+  %   \draw[->, blue]
+  %     (\px,\py) -- ++({0.15*\nx/\nn},{0.15*\ny/\nn});
+  % }
+  % % Small circles at the strength limits (-P and T)
+  % % Small circles at the strength limits (-P and T)
+  % \foreach \x in {-\P,\T}{
+  %   \node[circle, fill=black, inner sep=0pt, minimum size=3pt] at (\x,0) {};
+  % };
+
+%--------------------------------------------------------------------
+% MOHR-COULOMB
+    \draw[thick,orange] (\T, 0) -- (-\P, \muf);
+    \draw[thick,orange] (-\P, 0) -- (-\P, \muf);
+    \node[circle, fill=black, inner sep=0pt, minimum size=3pt] at (-\P,\muf) {};
+    % \draw[->, orange] (-1, \muf) -- (-1,\muf+0.15);
+    % \draw[->, orange, dashed] (-0.8, 0.82*\muf) -- (-0.7,0.82*\muf+0.15);
+    % \draw[->, orange, dashed] (-0.8, 0.82*\muf) -- (-0.9,0.82*\muf+0.15);
+    \node[circle, fill=black, inner sep=0pt, minimum size=3pt] at (-1, \muf) {};
+
+    \draw[->, orange] (-1, \muf) -- (-1,\muf+0.15);
+    \draw[->, orange] (-1, \muf) -- (-1.1,\muf+0.10);
+    \draw[->, orange] (-1, \muf) -- (-0.9,\muf+0.10);
+
+    \draw[->, orange] (\T,0) -- (\T,0+0.15);
+    \draw[->, orange] (\T, 0) -- (\T-0.1,0+0.10);
+    \draw[->, orange] (\T, 0) -- (\T+0.1,0+0.10);
+
+\draw (-0.5pt,{\muf*(\P)}) -- (0.5pt,{\muf*(\P)})
+  node[right, font=\scriptsize] {$\mu(P+T)$};
+
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] at (\T, 0) {};
+
+
+%--------------------------------------------------------------------
+% TEARDROP
+
+  % Teardrop parameters: straight sides of slope +-fric from the tip (T,0),
+  % tangent to an elliptical cap (same aspect ratio e) with left vertex at -P
+% \pgfmathsetmacro{\umax}{sqrt(1+\T/\P)}
+
+%     % Teardrop yield curve: tip at (T,0), straight sides, elliptical cap through (-P,0)
+%   % Teardrop yield curve
+%   \draw[thick, green!50!black, smooth, samples=120, variable=\u, domain=0:\umax]
+%     plot ({\P*(\u*\u-1)}, {(\T-\P*(\u*\u-1))*\u});
+
+%     % Outward normals on the top half of the teardrop
+%   % tangent = (2Pu, T+P-3Pu^2)  =>  outward normal = (3Pu^2-T-P, 2Pu)
+%   \foreach \uu in {0.75}{
+%     \pgfmathsetmacro{\tdx}{\P*(\uu*\uu-1)}           % point on the curve
+%     \pgfmathsetmacro{\tdy}{(\T-\tdx)*\uu}
+%     \pgfmathsetmacro{\tdnx}{3*\P*\uu*\uu-\T-\P}      % normal direction
+%     \pgfmathsetmacro{\tdny}{2*\P*\uu}
+%     \pgfmathsetmacro{\tdnn}{sqrt(\tdnx*\tdnx+\tdny*\tdny)}
+%     \draw[->, green!50!black]
+%       (\tdx,\tdy) -- ++({0.15*\tdnx/\tdnn},{0.15*\tdny/\tdnn});
+%   }
+
+
+%--------------------------------------------------------------------
+% Ellipse capped 
+
+  % \draw[thick, red] (\cx,\cy+\a/1.5)
+  %   arc[start angle=90, end angle=270, x radius=\a, y radius=\a/1.5];
+  % \draw[red, thick] (0.1, 0) -- (-0.5+0.049, 0.365);
+  % \draw[red, thick] (0.1, 0) -- (-0.5+0.049, -0.365);
+
+    
+  % \foreach \t in {45}{
+  %   \pgfmathsetmacro{\px}{\cx + \a*cos(\t)}   % point on ellipse
+  %   \pgfmathsetmacro{\py}{\cy + \a/1.5*sin(\t)}
+  %   \pgfmathsetmacro{\nx}{\a/1.5*cos(\t)}         % normal direction
+  %   \pgfmathsetmacro{\ny}{\a*sin(\t)}
+  %   \pgfmathsetmacro{\nn}{sqrt(\nx*\nx + \ny*\ny)}
+  %   \pgfmathtruncatemacro{\onhalf}{and(\t>=90, \t<=270)}  % on red half ellipse?
+  %   \ifnum\onhalf=1
+  %     \draw[->, red]
+  %       (\px,\py) -- ++({0.15*\nx/\nn},{0.15*\ny/\nn});
+  %   \else
+  %     \draw[->, red]
+  %       (\px,\py-0.16) -- ++({0.15*\nx/\nn},{0.15*\ny/\nn});
+  %     % \draw[gray, thin, dashed] (\px,\py-0.15) -- (\px,\py+0.15);
+  %     % \draw[->, blue]
+  %     %   (\px,\py-0.08) -- ++({0.15*\nx/\nn},{0.15*\ny/\nn});
+  %   \fi
+  % }
+
+%--------------------------------------------------------------------
+% sine-lens
+
+  % Lens yield curve: sigma_II = +-(T - sigma_I)(1 + sigma_I/P), for -P <= sigma_I <= T
+  % \draw[thick, blue!80!black, samples=100, variable=\xs, domain=-\P:\T]
+  %   plot ({\xs}, {(\T-\xs)*(1+\xs/\P)});
+  % \draw[thick, orange!80!black, samples=100, variable=\xs, domain=-\P:\T]
+  %   plot ({\xs}, {-(\T-\xs)*(1+\xs/\P)});
+
+  % Outward normals on the top half of the lens: y = f(x) => normal = (-f'(x), 1),
+  % with f'(x) = (T - P - 2x)/P
+  % \foreach \xx in {-0.5}{
+  %   \pgfmathsetmacro{\lx}{\xx}
+  %   \pgfmathsetmacro{\ly}{(\T-\xx)*(1+\xx/\P)}
+  %   \pgfmathsetmacro{\lnx}{(\P+2*\xx-\T)/\P}
+  %   \pgfmathsetmacro{\lny}{1}
+  %   \pgfmathsetmacro{\lnn}{sqrt(\lnx*\lnx+\lny*\lny)}
+  %   \draw[->, blue!80!black]
+  %     (\lx,\ly) -- ++({0.15*\lnx/\lnn},{0.15*\lny/\lnn});
+  % }
+
+\end{tikzpicture}
+\end{document}

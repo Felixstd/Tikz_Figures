@@ -1,0 +1,52 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[scale=4, >=Stealth]
+  % Parameters
+  \def\Ps{1}      % compressive strength P
+  \def\cx{-0.5}   % ellipse center x
+  \def\cy{0}      % ellipse center y
+  \def\a{0.5}     % ellipse semi-major axis
+  \def\b{0.25}    % ellipse semi-minor axis
+
+  % Axes
+  \draw[->] (-1.3,0) -- (0.3,0) node[below left] {$\sigma_{I}$};
+  \draw[->] (0,-0.5) -- (0,0.5) node[below left] {$\sigma_{II}$};
+
+  \draw[->, blue] (0.15,0.3) -- (0.3,0.3) node[below left] {$\dot{\epsilon}_{\mathrm{I}}$};
+  \draw[->, blue] (0.15,0.3) -- (0.15,0.45) node[below left] {$\dot{\epsilon}_{\mathrm{II}}$};
+
+  % Ticks
+  \draw (-1,0.5pt) -- (-1,-0.5pt) node[below left, font=\scriptsize] {$-P$};
+  % \draw (-0.5,0.5pt) -- (-0.5,-0.5pt);
+
+  % Reference ellipse
+  % \draw[thin, dashed, gray] (\cx,\cy) ellipse [x radius=\a, y radius=\b];
+
+  % Teardrop yield curve: sigma_II = -sigma_I sqrt(1 + sigma_I/P)
+  % parametrized by u in [-1,1]: x = -P(1-u^2), y = P(1-u^2)u
+  \draw[thick, red] plot[domain=-1:1, samples=200, smooth]
+    ({-\Ps*(1-\x*\x)}, {\Ps*(1-\x*\x)*\x}) -- cycle;
+
+  % Normal flow rule on the top half
+  % G = sigma_II^2 - sigma_I^2 (1 + sigma_I/P), normal = grad G
+  \foreach \u in {0.3,0.5,0.65,0.8}{
+    \pgfmathsetmacro{\px}{-\Ps*(1-\u*\u)}
+    \pgfmathsetmacro{\py}{\Ps*(1-\u*\u)*\u}
+    \pgfmathsetmacro{\nx}{-(2*(\px) + 3*(\px)*(\px)/\Ps)}
+    \pgfmathsetmacro{\ny}{2*(\py)}
+    \pgfmathsetmacro{\nn}{sqrt((\nx)*(\nx) + (\ny)*(\ny))}
+    \draw[->, blue] (\px,\py) -- ++({0.15*(\nx)/\nn},{0.15*(\ny)/\nn});
+  }
+
+  % Cusp at the origin: normal cone between -45 and 45 degrees
+  \foreach \ang in {15,30,45}
+    \draw[->, blue] (0,0) -- ++(\ang:0.15);
+
+  % Vertices
+  \foreach \p in {(-1,0), (0,0)}
+    \fill \p circle (0.25pt);
+
+\end{tikzpicture}
+\end{document}

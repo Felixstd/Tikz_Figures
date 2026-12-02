@@ -1,0 +1,22 @@
+\documentclass[tikz]{standalone}
+\begin{document}
+\begin{tikzpicture}
+
+% Pill parameters
+\def\w{2.5}  % pill width
+\def\h{1}    % pill height
+
+% Blue pill (left)
+\filldraw[rounded corners=\h, fill=blue!70!black, draw=black, thick]
+  (-\w-0.5,0) rectangle (-0.5,\h);
+
+\node[text=white, font=\bfseries] at (-\w/2-0.5,\h/2) {BLUE};
+
+% Red pill (right)
+\filldraw[rounded corners=\h, fill=red!80!black, draw=black, thick]
+  (0.5,0) rectangle (\w+0.5,\h);
+
+\node[text=white, font=\bfseries] at (\w/2+0.5,\h/2) {RED};
+
+\end{tikzpicture}
+\end{document}
